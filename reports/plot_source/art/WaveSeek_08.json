@@ -1,0 +1,29 @@
+{
+  "layout": "1x3",
+  "kind": "composite",
+  "panels": [
+    {
+      "id": "a",
+      "description": "RF-A   r = 0.695   MAE = 2.31 dB"
+    },
+    {
+      "id": "b",
+      "description": "RF-B   r = 0.338   MAE = 2.19 dB"
+    },
+    {
+      "id": "c",
+      "description": "Error by predicted scale quintile"
+    }
+  ],
+  "methods": [],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270
+}

@@ -1,0 +1,65 @@
+{
+  "layout": "3x4",
+  "kind": "composite",
+  "panels": [
+    {
+      "id": "a",
+      "description": "R043_1   2.3 s   |   2.93 m"
+    },
+    {
+      "id": "b",
+      "description": "R043_1   20.7 s   |   4.27 m"
+    },
+    {
+      "id": "c",
+      "description": "R043_1   38.7 s   |   0.55 m"
+    },
+    {
+      "id": "d",
+      "description": "R043_1   Time (s)   |   End 0.10 m"
+    },
+    {
+      "id": "e",
+      "description": "R153_2   2.3 s   |   10.89 m"
+    },
+    {
+      "id": "f",
+      "description": "R153_2   24.8 s   |   5.91 m"
+    },
+    {
+      "id": "g",
+      "description": "R153_2   46.8 s   |   0.20 m"
+    },
+    {
+      "id": "h",
+      "description": "R153_2   Time (s)   |   End 0.13 m"
+    },
+    {
+      "id": "i",
+      "description": "B09_3   2.3 s   |   1.78 m"
+    },
+    {
+      "id": "j",
+      "description": "B09_3   18.9 s   |   0.16 m"
+    },
+    {
+      "id": "k",
+      "description": "B09_3   35.1 s   |   0.32 m"
+    },
+    {
+      "id": "l",
+      "description": "B09_3   Time (s)   |   End 0.27 m"
+    }
+  ],
+  "methods": [],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270
+}

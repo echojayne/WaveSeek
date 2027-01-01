@@ -1,0 +1,70 @@
+{
+  "layout": "3x4",
+  "kind": "composite",
+  "panels": [
+    {
+      "id": "a",
+      "description": "B01_2    Timeout    0.50 m"
+    },
+    {
+      "id": "b",
+      "description": "B03_2    Success    0.48 m"
+    },
+    {
+      "id": "c",
+      "description": "B04_2    Timeout    12.66 m"
+    },
+    {
+      "id": "d",
+      "description": "B07_2    Success    0.13 m"
+    },
+    {
+      "id": "e",
+      "description": "B09_2    Success    0.98 m"
+    },
+    {
+      "id": "f",
+      "description": "B11_2    Success    0.25 m"
+    },
+    {
+      "id": "g",
+      "description": "B13_2    Success    0.48 m"
+    },
+    {
+      "id": "h",
+      "description": "B15_2    Success    0.09 m"
+    },
+    {
+      "id": "i",
+      "description": "B17_2    Success    0.21 m"
+    },
+    {
+      "id": "j",
+      "description": "B20_2    Success    0.26 m"
+    },
+    {
+      "id": "k",
+      "description": "B22_2    Success    0.24 m"
+    },
+    {
+      "id": "l",
+      "description": "B25_2    Success    0.14 m"
+    }
+  ],
+  "methods": [
+    "Ly-RSS",
+    "PIRL-WIN",
+    "IPP-Net",
+    "WaveSeek"
+  ],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270
+}

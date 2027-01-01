@@ -1,0 +1,78 @@
+# Python & virtual environments
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime outputs & local archive manifest
+runs/
+SHA256SUMS
+*.log
+*.tmp
+*.tmp.npz
+
+# Large real-robot videos (>100 MB each, exceed GitHub limit)
+261223实机实验结果/
+
+# Deployment: keep only the frozen v3_omni_scaled ONNX model & manifest
+deployment/*
+!deployment/v3_omni_scaled/
+
+# Data: ignore large datasets/checkpoints/traces, keep essential scripts & configs
+data/*
+!data/simple_range_1229/
+data/simple_range_1229/*
+!data/simple_range_1229/*.py
+!data/simple_range_1229/*.json
+!data/simple_range_1229/*.md
+!data/simple_range_1229/*.csv
+
+!data/ieee_cl_results_eqgain/
+data/ieee_cl_results_eqgain/*
+!data/ieee_cl_results_eqgain/val12_stopping_calibration.json
+!data/ieee_cl_results_eqgain/ieee_cl_stats_summary.json
+
+!data/a2_paper_1230/
+data/a2_paper_1230/*
+!data/a2_paper_1230/*.py
+
+!data/a2_validation_1229/
+data/a2_validation_1229/*
+!data/a2_validation_1229/*.py
+
+!data/waveseek_z_eval_1230/
+data/waveseek_z_eval_1230/*
+!data/waveseek_z_eval_1230/height.py
+!data/waveseek_z_eval_1230/height.csv
+
+# Releases: ignore duplicate zip archives, keep frozen metadata & summary files
+releases/*
+!releases/WaveSeek-A2_075-20261229/
+releases/WaveSeek-A2_075-20261229/*
+!releases/WaveSeek-A2_075-20261229/README.md
+!releases/WaveSeek-A2_075-20261229/report.md
+!releases/WaveSeek-A2_075-20261229/main.csv
+!releases/WaveSeek-A2_075-20261229/failures.csv
+!releases/WaveSeek-A2_075-20261229/verify.py
+!releases/WaveSeek-A2_075-20261229/snapshot/
+releases/WaveSeek-A2_075-20261229/snapshot/*
+!releases/WaveSeek-A2_075-20261229/snapshot/frozen.json
+!releases/WaveSeek-A2_075-20261229/snapshot/environment.txt
+
+# Internal working memos & agent metadata (excluded from public repo)
+docs/original_README.md
+reports/field/20261223_实机原始纪要.md
+reports/field/20261223_联调评估.md
+reports/plot_source/figure/SKILL.md
+reports/plot_source/figure/agents/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

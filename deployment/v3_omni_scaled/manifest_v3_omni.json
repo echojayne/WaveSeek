@@ -1,0 +1,146 @@
+{
+  "version": "v3_omni",
+  "profile_name": "omni_iso_h",
+  "tx_pattern": "iso",
+  "tx_polarization": "H",
+  "rx_pattern": "dual_staggered_ht5",
+  "rx_polarization": "H",
+  "feature_version": "omni_v3_134",
+  "input_features": 134,
+  "height_nodes": 3,
+  "z_nodes_m": [
+    0.44423994421958923,
+    0.6650000214576721,
+    0.8857600688934326
+  ],
+  "z_prior_weights": [
+    0.2777777910232544,
+    0.4444444477558136,
+    0.2777777910232544
+  ],
+  "extent_m": 16.0,
+  "physics_config_hash": "880d92bbf89ac359",
+  "dataset_manifest_hash": "fb8d4c156b23f174",
+  "mode_sigma_scales": [
+    0.95,
+    0.95,
+    0.95,
+    0.95
+  ],
+  "onnx_files": {
+    "geometry_encoder": "geometry_encoder_v3_omni.onnx",
+    "observation_model": "observation_model_v3_omni.onnx",
+    "rf_encoder": "rf_encoder_v3_omni.onnx"
+  },
+  "onnx_modules": {
+    "geometry_encoder_v3_omni": {
+      "params": 374096,
+      "kb": 1461.0,
+      "input_shape": [
+        1,
+        4,
+        64,
+        64
+      ],
+      "output_shape": [
+        1,
+        16,
+        64,
+        64
+      ],
+      "max_diff": 5.7220458984375e-06,
+      "cpu_ms": 2.09
+    },
+    "observation_model_v3_omni": {
+      "params": 712217,
+      "kb": 2784.5,
+      "input_shape": [
+        256,
+        134
+      ],
+      "output_shape": [
+        256,
+        3,
+        51
+      ],
+      "max_diff": 3.814697265625e-06,
+      "cpu_ms": 0.53
+    },
+    "rf_encoder_v3_omni": {
+      "params": 209033,
+      "kb": 909.1,
+      "max_diff": 1.1920928955078125e-06,
+      "cpu_ms": 0.61
+    }
+  },
+  "init_physics_val": {
+    "reg_nll_1m": 1.942580717139774,
+    "reg_nll_fixz": 1.9468266275193957,
+    "p_1m": 0.5215950184398227,
+    "top1_hit": 0.525,
+    "top3_hit": 0.6722222222222223,
+    "cross4_acc": 0.8527777777777777,
+    "mae_a_db": 5.506856271955702,
+    "cov90": 0.8868827131059435,
+    "L_gen": 3.180547693040636,
+    "L_ang": 5.921314896477593,
+    "cov90_m0": 0.8905128886526708,
+    "cov90_m1": 0.8783552255853798,
+    "cov90_m2": 0.888712745719721,
+    "cov90_m3": 0.8805201177625123,
+    "recommended_mode_scales": [
+      1.0404272055803399,
+      1.1080444894416752,
+      1.0486187946707675,
+      1.1003215023069168
+    ]
+  },
+  "val_calibrated": {
+    "reg_nll_1m": 1.493592498699824,
+    "reg_nll_fixz": 1.6822848478953043,
+    "p_1m": 0.5227194388707479,
+    "top1_hit": 0.5583333333333333,
+    "top3_hit": 0.6888888888888889,
+    "cross4_acc": 0.8791666666666667,
+    "mae_a_db": 6.069810284508599,
+    "cov90": 0.9388117260403104,
+    "L_gen": 3.205248917473687,
+    "L_ang": 5.60368062125312,
+    "cov90_m0": 0.9840665050225147,
+    "cov90_m1": 0.8999280057595392,
+    "cov90_m2": 0.9388117260403104,
+    "cov90_m3": 0.9388117260403104,
+    "recommended_mode_scales": [
+      0.65,
+      0.9999999810684999,
+      1.0,
+      1.0
+    ]
+  },
+  "test_calibrated": {
+    "reg_nll_1m": 1.6190829840799172,
+    "reg_nll_fixz": 1.7339093190514379,
+    "p_1m": 0.5298865874608357,
+    "top1_hit": 0.5722222222222222,
+    "top3_hit": 0.6777777777777778,
+    "cross4_acc": 0.8833333333333333,
+    "mae_a_db": 6.009483708275689,
+    "cov90": 0.9358024663395352,
+    "L_gen": 3.184641382429335,
+    "L_ang": 5.512214787801107,
+    "cov90_m0": 0.986664162283997,
+    "cov90_m1": 0.897661214005678,
+    "cov90_m2": 0.9358024663395352,
+    "cov90_m3": 0.9358024663395352,
+    "recommended_mode_scales": [
+      0.65,
+      1.0184593531984847,
+      1.0,
+      1.0
+    ]
+  },
+  "rf_encoder": {
+    "val_rel_mae": 0.014010967686772346,
+    "val_mode_acc": 0.6875
+  }
+}

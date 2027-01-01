@@ -1,0 +1,25 @@
+{
+  "layout": "1x2",
+  "kind": "composite",
+  "panels": [
+    {
+      "id": "a",
+      "description": "Final posterior mean vs. true height"
+    },
+    {
+      "id": "b",
+      "description": "Absolute error across all 192 trials"
+    }
+  ],
+  "methods": [],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270
+}

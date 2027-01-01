@@ -1,0 +1,25 @@
+{
+  "layout": "1x2",
+  "kind": "composite",
+  "panels": [
+    {
+      "id": "a",
+      "description": "Variant minus WaveSeek, 95% interval"
+    },
+    {
+      "id": "b",
+      "description": "Outcomes on the same 88 trials"
+    }
+  ],
+  "methods": [],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270
+}

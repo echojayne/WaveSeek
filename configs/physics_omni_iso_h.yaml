@@ -1,0 +1,65 @@
+# Single Source of Truth: V3-Omni Physics & Model Alignment Spec (`omni_iso_h`)
+# Used by training, ONNX export, open-loop replay, and closed-loop evaluation.
+# HARD RULE: Never silently fall back to directional `tx_pattern="ht5"`!
+
+profile_name: "omni_iso_h"
+schema_version: "3.0"
+
+physics:
+  carrier_hz: 3000000000.0
+  wavelength_m: 0.09993081933333333
+  fspl_1m_db: -41.99
+
+  tx:
+    pattern: "iso"
+    polarization: "H"
+    azimuth_invariant: true
+    # Verified directly from data/dataset_48rooms_dense_omni (min=0.3815, max=0.9361, mean=0.6597)
+    height_prior:
+      type: "uniform"
+      min_m: 0.38
+      max_m: 0.95
+    # 3-point Gauss-Legendre quadrature on [0.38, 0.95] m:
+    # mid=0.665, half=0.285, sqrt(3/5)=0.7745966692414834
+    height_nodes_m: [0.44423995, 0.66500000, 0.88576005]
+    height_prior_weights: [0.27777778, 0.44444444, 0.27777778]
+
+  rx:
+    pattern: "dual_staggered_ht5"
+    polarization: "H"
+    height_a_m: 0.40
+    height_b_m: 0.45
+    radial_offset_m: 0.07
+    lateral_offset_m: 0.028
+
+  observation:
+    representation: "relative"
+    unknown_common_tx_power: true
+    unknown_channel_bias: true
+    forbid_absolute_power_thresholds: true
+    synthetic_array_global_dataset: true
+
+  # Documented future profiles for real-world vertical/horizontal omni antenna sim-to-real calibration
+  sim_to_real_notes:
+    real_tx_mount_modes: ["vertical_omni", "horizontal_omni"]
+    polarization_risk: "Vertical dipole TX (V-pol, sin^2(theta) elevation) vs flat HT5 RX (H-pol) causes cross-pol LOS suppression; calibrate real LOS at 0.25/0.5/1/2/4m or rotate RX HT5 to match polarization."
+
+model:
+  version: "v3_omni"
+  feature_version: "omni_v3_134"
+  input_features: 134
+  angle_count: 6
+  height_nodes: 3
+  out_per_height: 51
+  total_raw_outputs: 153
+  extent_m: 16.0
+  global_candidates: 768
+  local_candidates: 256
+  local_spacing_normal_m: 0.15
+  local_spacing_terminal_m: 0.10
+  onnx_opset: 13
+  onnx_static_batch: 256
+  onnx_modules:
+    geometry_encoder: "geometry_encoder_v3_omni.onnx"
+    observation_model: "observation_model_v3_omni.onnx"
+    rf_encoder: "rf_encoder_v2.onnx"

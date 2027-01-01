@@ -1,0 +1,25 @@
+{
+  "layout": "1x2",
+  "kind": "composite",
+  "panels": [
+    {
+      "id": "a",
+      "description": "Score by distance, 10th to 90th percentiles"
+    },
+    {
+      "id": "b",
+      "description": "First trigger and final outcome (trials)"
+    }
+  ],
+  "methods": [],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270
+}

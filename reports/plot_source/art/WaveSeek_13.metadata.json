@@ -1,0 +1,18 @@
+{
+  "figure": 13,
+  "layout": "3x4",
+  "renderer": "figure/scripts/plot_figure.py + draw.py",
+  "font_family": "Avenir",
+  "font_sha256": "1e27a5681ee841c04022adeceb698c8e9de8184e13c4c07807bf847d9f8d8841",
+  "style_sha256": "9617b62341bc4595193f27c14a04dffa8e60cec079a8d9426ee7f062d2ff4e22",
+  "sources": {
+    "B21_2.npz": "9b546f93abfde15ef5d62a65699ccbf53ccda6debd0de752d13d589792bbd60a",
+    "B02_2.npz": "ff93cdecd7bafc6bacffef67fb87b3fa9779aef45f088abc6f2609eee7b2af67",
+    "R153_3.npz": "da45ff01422894a7354cc66cc5b22f10cb0df3aa3d4704b9754f1e99c19ea27e"
+  },
+  "config_sha256": "87ab32984ad907a2daed36462a28abc4bfe7af8fca7867f3ee275be98bca953f",
+  "outputs": {
+    "WaveSeek_13.png": "045f8d47d5cc3d6d0b5c9ada7cf01fb3efd04791f7899dd9ec8063deca5e6da5",
+    "WaveSeek_13.pdf": "c83cf93a501e5e5b616c47566937fdf0cb69731613917f949f2d44968715f139"
+  }
+}

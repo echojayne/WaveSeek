@@ -1,0 +1,219 @@
+# Real Robot & RF Hardware Specification (Sim-to-Real Alignment Contract v0.2)
+# Aligned to the physical robot platform, telemetry logs, and hardware specifications.
+# Status convention:
+#   verified             -> confirmed directly from real-car source code, logs, or datasheet
+#   estimated            -> inferred from real-car photos / indoor logs; safe for Phase 0 with domain randomization
+#   calibration_required -> must be measured on real robot before closed-loop physical deployment
+
+schema_version: "0.2"
+
+platform:
+  name: "rosmaster-x3-3ghz-rf-seeker"
+  onboard_compute:
+    device: "NVIDIA Jetson Xavier NX"
+    arch: "aarch64"
+    ram_gb: 7.6
+    os: "Ubuntu 18.04 (L4T R32.6.1)"
+    host_python: "3.6.9"
+    lan_ip: "<ROBOT_LAN_IP>"
+    jetpack_tensorrt_version:
+      value: null  # likely JetPack 4.6.x / CUDA 10.2 / TensorRT 8.2.x; verify via dpkg/trtexec
+      status: calibration_required
+  deployment_plan:
+    phase_0_to_3_dev: "RTX 4090 48GB simulation & training"
+    phase_4_target: "Onboard Jetson Xavier NX via ONNX (opset 12/13) -> local TensorRT FP16 engine"
+    trt_constraints:
+      target_param_budget_m: [1.5, 5.5]
+      split_onnx_modules: ["rf_encoder.onnx", "map_update.onnx", "observation_model.onnx"]
+      external_fp32_modules: ["ws_client", "lag_buffer", "particle_filter", "planner", "safety_supervisor"]
+      target_planning_rate_hz: [3.0, 5.0]
+      target_control_heartbeat_hz: 15.0
+      max_added_ram_gb: 1.0
+
+coordinate_system:
+  status: verified
+  body_frame:
+    forward_deg: 0.0
+    yaw_positive_direction: "clockwise_top_down"
+  world_frame:
+    origin: "robot_initial_pose_after_imu_calib"  # local-frame active source seeking
+    yaw_positive_direction: "clockwise_top_down"
+  sign_conventions:
+    vx_positive: "forward"
+    vy_positive:
+      value: "left"  # confirm Rosmaster_Lib vy sign before live strafe
+      status: calibration_required
+    vz_positive: "counter_clockwise_top_down"   # OPPOSITE to yaw_cw
+    imu_gz_positive: "counter_clockwise_top_down"  # OPPOSITE to yaw_cw
+
+control_service_io:
+  status: verified
+  http_base: "http://127.0.0.1:8080/api"
+  ws_url: "ws://127.0.0.1:8080/ws"
+  spectrum_frame_rate_hz: 12.0       # throttled 1/12 s, median 83 ms (p10..p90: 72..95 ms)
+  spectrum_latest_frame_only: true   # publishes power[-1], NOT 83 ms average!
+  telemetry_active_rate_hz: 15.0     # median 67 ms (p10..p90: 55..74 ms)
+  telemetry_idle_rate_hz: 4.0        # interval 0.245 s
+  drive_ttl_ms: 320                  # ~4.8 control ticks at 15 Hz; must never be blocked by planner
+  imu_max_age_ms: 200
+  speed_encoder_max_age_s: 0.18
+  spectrum_timeout_s: 5.0
+
+chassis:
+  type: "Yahboom Rosmaster X3 (4-wheel Mecanum)"
+  allow_reverse:
+    value: true
+    status: verified
+  allow_strafe_vy:
+    value: true
+    status: verified
+  limits:
+    vx_mps: { value: [-0.55, 0.55], status: verified }
+    vy_mps: { value: [-0.40, 0.40], status: estimated }  # verify actual vy cap & combined norm limit
+    vz_radps: { value: [-1.20, 1.20], status: verified }
+    accel_pos_mps2: { value: 0.90, status: verified }
+    accel_neg_mps2: { value: 1.80, status: verified }
+    ang_accel_radps2: { value: 2.50, status: verified }
+  geometry:
+    # Conservative 3-layer envelope (chassis + overhanging B210/coax + rotating HT5 antennas)
+    collision_radius_m: { value: 0.28, status: estimated }  # verify physical sweep incl. coax loop
+    total_height_m: { value: 0.46, status: estimated }
+    actuation_latency_s: { value: 0.08, status: estimated }
+  odometry_and_imu_noise:
+    imu_bias_calib_s: { value: 0.15, status: verified }
+    imu_gyro_noise_std_radps: { value: 0.005, status: estimated }
+    wheel_vx_scale_err: { value: 0.05, status: estimated }
+    wheel_vy_slip_ratio: { value: 0.15, status: estimated }  # Mecanum lateral slip > longitudinal
+
+gimbal:
+  dof: 1
+  has_angle_feedback: { value: false, status: verified }
+  s1_limits: { value: [0, 180], status: verified }
+  s1_ref_forward: { value: 97, status: verified }
+  s2_fixed: { value: 45, status: verified }
+  deg_per_unit_cw: { value: -1.5, status: verified }
+  rf_a_body_angle_range_deg: { value: [-124.5, 145.5], status: verified }
+  # Note: RF-A + RF-B (180 deg opposite) union covers full 360 deg (asymmetric sensitivity, no hard blind sector)
+  dynamics:
+    step_units_smooth: { value: 1, status: verified }             # 1.5 deg per tick
+    fast_aim_step_delay_ms: { value: 10.0, status: verified }     # 150 deg/s (~1.8 s full 270 deg)
+    normal_step_delay_ms: { value: 22.0, status: verified }       # 68.2 deg/s (~3.96 s full 270 deg)
+    preemptive: { value: true, status: verified }                 # new /api/gimbal/set aborts ongoing move
+    az_deg_semantics: { value: "live_commanded_s1", status: verified }
+    fast_aim_lag_s: { value: 0.110, status: verified }            # ~16.5 deg apparent offset at 150 deg/s
+    normal_lag_s: { value: 0.120, status: verified }              # ~8.2 deg apparent offset at 68.2 deg/s
+    backlash_deg: { value: 2.0, status: estimated }               # domain-randomize in [0, 4] deg
+
+rf_receiver:
+  device: "Ettus USRP B210"
+  channels: ["RF-A", "RF-B"]
+  antenna_port: "RX2"
+  mode: "monitor"
+  center_freq_hz: { value: 3000000000.0, status: verified }  # lambda ~= 0.09993 m
+  sample_rate_hz: { value: 10000000.0, status: verified }    # delta_f = 39.0625 kHz/bin
+  rx_gain_a_db: { value: 40.0, status: verified }
+  rx_gain_b_db: { value: 40.0, status: verified }
+  fft:
+    status: verified
+    nfft: 256
+    window: "hanning"
+    decim: 64                           # single integration frame = 1.6384 ms (610.35 Hz)
+    edge_trim_each_side: 20
+    retained_bins: 216
+    value_unit: "dBFS_per_bin"          # 10*log10(sum(|FFT|^2) / (64 * sum(win^2)) + 1e-20)
+    output_quantization_db: 0.1
+    signal_band_offset_mhz: [0.2, 1.9]  # exact bins: 6 <= |k| <= 48 (86 bins, 3.359 MHz active BW)
+    ref_band_offset_mhz: [2.6, 3.9]     # exact bins: 67 <= |k| <= 99 (66 bins)
+    contrast_threshold_a_db: 6.0
+    contrast_threshold_b_db: 8.0
+  measured_anchors:
+    status: verified
+    # NOTE: Used ONLY to ground simulator dynamic range & noise floor realism.
+    # Policies and world models MUST NEVER depend on hardcoded absolute dB values or power thresholds!
+    noise_floor_a_dbfs_per_bin: -62.5   # median -62.4..-62.7 dB
+    noise_floor_b_dbfs_per_bin: -62.6   # matches A -> 17.5 dB loss is upstream of ADC/noise floor
+    rf_b_signal_offset_db: -17.5        # MUST apply to signal power BEFORE adding noise floor!
+    corridor_13m_peak_a_db: [-31.0, -28.0]
+    near_source_max_a_db: -14.37        # WARNING: per-bin dBFS != time-domain ADC headroom (86 bins + PAPR!)
+    near_source_max_b_db: -28.85
+    channel_b_loss_root_cause:
+      value: null  # perform A/B antenna + cable + port swap check
+      status: calibration_required
+  policy_invariance_rules:
+    forbid_absolute_power_thresholds: true
+    tx_power_domain_randomization_db: [-20.0, 20.0]
+    noise_floor_domain_randomization_db: [-5.0, 5.0]
+    rf_b_offset_domain_randomization_db: [-6.0, 6.0]
+    normalized_features:
+      - "per_frame_spectral_contrast_db"      # P_sig - E_ref (SNR-like, noise-floor invariant)
+      - "episode_running_relative_power_db"   # P_t - running_max / sliding-window z-score
+      - "angular_profile_peak_normalized_db"  # P(theta) - max_theta P(theta) (TX-EIRP invariant)
+      - "temporal_power_gradient_db_per_m"    # dP/ds along motion
+      - "relative_ab_contrast_diff_db"        # (C_A - C_B) demeaned over sweep
+
+antennas:
+  model: { value: "HTOOL HT5 PCB Log-Periodic (1.3-10 GHz)", status: verified }
+  datasheet_specs:
+    status: verified
+    freq_range_ghz: [1.3, 10.0]
+    nominal_gain_dbi: [6.0, 9.0]
+    dimensions_cm: [12.8, 9.0, 1.0]
+    vswr_max: 1.5
+    impedance_ohm: 50
+    far_field_est_m: 0.33               # 2*D^2/lambda at 3 GHz
+  mounting:
+    configuration: { value: "back_to_back_180deg_horizontal_flat", status: verified }
+    nominal_polarization: { value: "H", status: estimated }  # flat PCB LPDA -> horizontal linear pol; DR roll +-15 deg
+    # RF-A and RF-B MUST be two separate RX positions in Sionna RT (vertical stagger ~0.5 lambda!)
+    rf_a_boresight_deg: { value: 0.0, status: verified }
+    rf_b_boresight_deg: { value: 180.0, status: verified }
+    rf_a_height_m: { value: 0.40, status: estimated }        # verify which of lower/upper is RF-A vs RF-B!
+    rf_b_height_m: { value: 0.45, status: estimated }        # ~4-6 cm vertical stagger visible in photo
+    lateral_sep_m: { value: 0.055, status: estimated }
+    phase_center_radial_offset_m: { value: 0.07, status: estimated }  # tip ~11cm, 3GHz phase center < tip; DR [0.04, 0.11]
+    body_coupling_residual_db: { value: 2.0, status: estimated }      # B210 metal case ~1 lambda below gimbal
+    channel_to_physical_antenna_map:
+      value: null  # verify whether lower or upper HT5 connects to RF-A
+      status: calibration_required
+  pattern_phase0_model:
+    status: estimated
+    type: "parametric_h_pol_lpda"       # fit to indoor 360-deg stats without double-counting room multipath
+    hpbw_azimuth_deg: 73.0              # indoor measured -3 dB: 70-76 deg, -6 dB: 100-114 deg (~103 deg model)
+    hpbw_elevation_deg: 65.0
+    max_gain_dbi: 7.5
+    front_to_back_db: 17.0              # indoor measured 14.8-19.6 dB
+
+rf_source:
+  device: { value: "USRP B210 TX/RX", status: verified }
+  center_freq_hz: { value: 3000000000.0, status: verified }
+  waveform: { value: "flat_random_phase_multicarrier_4mhz_dc_notch_150khz", status: verified }
+  antenna_model: { value: "omnidirectional_whip_or_dipole", status: verified }
+  mounting_orientations: { value: ["vertical_to_ground", "parallel_to_ground"], status: verified }
+  polarization:
+    value: "H_in_sim_omni_iso_h__V_or_H_on_real_robot"
+    status: calibration_required  # MUST verify TX vs HT5 RX co-pol / cross-pol before live closed-loop!
+  height_m: { value: [0.38, 0.95], status: estimated }       # domain-randomized & marginalized via 3-node GL quadrature
+  state_unknowns:
+    position_xy: "unknown"
+    height_z: "unknown_episode_constant_marginalized"        # 3-node Gauss-Legendre quadrature over full trajectory
+    orientation_phi: "azimuth_invariant_for_omni_tx"         # dropped from V3-Omni state space (768 pure 2D XY sites)
+    effective_power_p0: "unknown_episode_constant"           # TX gain 0..89.75 dB variable -> never rely on fixed abs power!
+
+lidar:
+  model: { value: "RPLIDAR A1 (2D)", status: verified }
+  num_rays: { value: 360, status: estimated }
+  scan_rate_hz: { value: 5.5, status: estimated }
+  range_m: { value: [0.15, 12.0], status: estimated }
+  range_noise_std_m: { value: 0.015, status: estimated }
+  mount_height_m: { value: 0.18, status: estimated }         # NOT visible on top deck in photos; verify physical mount & self-occlusion
+  self_occlusion_mask_deg:
+    value: null
+    status: calibration_required
+  role_phase1: "first_class_input_for_tracking_navigation_and_obstacle_avoidance"
+
+environment_and_task:
+  real_baseline_arena: "corridor_mostly_los_13m"
+  sim_target_arenas: "complex_indoor_rooms_corridors_nlos_multipath_no_cochannel_interference"
+  near_source_verification_radius_m: 0.50                    # separate calibrated close-range stage (<0.33m is inside HT5 far-field)
+  max_dist_m: 20.0
+  max_time_s: 75.0

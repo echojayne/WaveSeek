@@ -1,0 +1,71 @@
+{
+  "layout": "1x2",
+  "kind": "step",
+  "panels": [
+    {
+      "id": "sr",
+      "description": "Successful stops",
+      "methods": [
+        "Ly-RSS",
+        "PIRL-WIN",
+        "WaveSeek"
+      ],
+      "filters": {
+        "metric": "sr"
+      },
+      "x_label": "Evaluation radius (m)",
+      "y_label": "Success rate (%)",
+      "xlim": [
+        0.1,
+        1.5
+      ],
+      "ylim": [
+        0,
+        95
+      ]
+    },
+    {
+      "id": "fs",
+      "description": "False stops",
+      "methods": [
+        "Ly-RSS",
+        "PIRL-WIN",
+        "WaveSeek"
+      ],
+      "filters": {
+        "metric": "fs"
+      },
+      "x_label": "Evaluation radius (m)",
+      "y_label": "False-stop rate (%)",
+      "xlim": [
+        0.1,
+        1.5
+      ],
+      "ylim": [
+        0,
+        95
+      ]
+    }
+  ],
+  "methods": [
+    "Ly-RSS",
+    "PIRL-WIN",
+    "WaveSeek"
+  ],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270,
+  "labels": {
+    "Ly-RSS": "Ly-RSS",
+    "PIRL-WIN": "PIRL-WIN",
+    "WaveSeek": "WaveSeek"
+  },
+  "legend_ncol": 3
+}

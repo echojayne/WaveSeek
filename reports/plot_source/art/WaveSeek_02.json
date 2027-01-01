@@ -1,0 +1,87 @@
+{
+  "layout": "1x2",
+  "kind": "step",
+  "panels": [
+    {
+      "id": "rf",
+      "description": "RF sampling budget",
+      "methods": [
+        "TrackerBots",
+        "Ly-RSS",
+        "PIRL-WIN",
+        "RadioUNet-C",
+        "IPP-Net",
+        "TransPathNet",
+        "WaveSeek"
+      ],
+      "filters": {
+        "metric": "rf"
+      },
+      "x_label": "Dual-channel samples",
+      "y_label": "SR at 1 m (%)",
+      "xlim": [
+        0,
+        780
+      ],
+      "ylim": [
+        0,
+        86
+      ]
+    },
+    {
+      "id": "path",
+      "description": "Travel budget",
+      "methods": [
+        "TrackerBots",
+        "Ly-RSS",
+        "PIRL-WIN",
+        "RadioUNet-C",
+        "IPP-Net",
+        "TransPathNet",
+        "WaveSeek"
+      ],
+      "filters": {
+        "metric": "path"
+      },
+      "x_label": "Distance traveled (m)",
+      "y_label": "SR at 1 m (%)",
+      "xlim": [
+        0,
+        30
+      ],
+      "ylim": [
+        0,
+        86
+      ]
+    }
+  ],
+  "methods": [
+    "TrackerBots",
+    "Ly-RSS",
+    "PIRL-WIN",
+    "RadioUNet-C",
+    "IPP-Net",
+    "TransPathNet",
+    "WaveSeek"
+  ],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270,
+  "labels": {
+    "TrackerBots": "TrackerBots",
+    "Ly-RSS": "Ly-RSS",
+    "PIRL-WIN": "PIRL-WIN",
+    "RadioUNet-C": "RadioUNet-C",
+    "IPP-Net": "IPP-Net",
+    "TransPathNet": "TransPathNet",
+    "WaveSeek": "WaveSeek"
+  },
+  "legend_ncol": 4
+}

@@ -1,0 +1,33 @@
+{
+  "layout": "1x2",
+  "kind": "composite",
+  "panels": [
+    {
+      "id": "a",
+      "description": "Threshold sweep on 48 validation trials"
+    },
+    {
+      "id": "b",
+      "description": "Fixed policies on 128 test trials"
+    }
+  ],
+  "methods": [
+    "TrackerBots",
+    "Ly-RSS",
+    "PIRL-WIN",
+    "RadioUNet-C",
+    "IPP-Net",
+    "TransPathNet",
+    "WaveSeek"
+  ],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270
+}

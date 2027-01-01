@@ -1,0 +1,29 @@
+{
+  "layout": "1x3",
+  "kind": "composite",
+  "panels": [
+    {
+      "id": "a",
+      "description": "Posterior mode error"
+    },
+    {
+      "id": "b",
+      "description": "Mass within 1 m of source"
+    },
+    {
+      "id": "c",
+      "description": "Top choice agrees in 89.8% of sets"
+    }
+  ],
+  "methods": [],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270
+}

@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WaveSeek  |  实机测试与评分</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:#183344;font:15px/1.65 -apple-system,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}header{background:#102f40;color:white;padding:25px 5vw 0}main{max-width:1200px;margin:22px auto;padding:0 20px}h1{font-size:25px;margin:0 0 15px;letter-spacing:.5px}h2{font-size:21px;margin:8px 0}h3{font-size:17px;margin:0 0 10px}p{margin:8px 0}header b{font-size:12px;color:#70dacb;letter-spacing:2px}nav{display:flex;gap:4px;overflow:auto}button,select,input{font:inherit;cursor:pointer;padding:6px 10px;border-radius:6px;border:1px solid #bfcecf;background:white;color:#143745}button:hover{background:#d6f0eb;color:#164a46}nav button{border:0;border-radius:8px 8px 0 0;padding:9px 18px;background:transparent;color:#bdd3db;white-space:nowrap}nav button.on{background:#f4f7f6;color:#174639;font-weight:650}section{display:none}section.on{display:block}article,.box{background:white;padding:19px;border:1px solid #dde6e6;border-radius:12px;margin:12px 0}small,.note{font-size:13px;color:#506976}.warn{background:#fff3e6;padding:12px 15px;border-left:4px solid #d97438}.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px}.maps article{margin:0}.maps svg{display:block;width:100%}.coords{font-size:14px;margin-bottom:8px;color:#274856}.teal,strong{color:#00786c}.orange{color:#bb4b18}.scroll{max-height:510px;overflow:auto}table{font-size:14px;border-collapse:separate;border-spacing:0;white-space:nowrap;width:100%}th,td{border-bottom:1px solid #e3eaea;padding:8px;text-align:right}th{background:#ebf1f2;position:sticky;top:0;z-index:1;font-size:13px}td:first-child,th:first-child{text-align:left}tr:hover td{background:#eef9f7}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.fill{color:white;background:#08766d;border:1px solid #08766d}.form{display:grid;gap:11px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}label{font-size:13px;color:#44606e}label input,label select{display:block;width:100%;margin-top:4px;color:#183344;font-size:15px}input{cursor:text}#plots{display:flex;flex-wrap:wrap;gap:14px;align-items:center}#plots svg{flex:1;min-width:260px}#summary{overflow:auto}#rec{max-width:100%}#status{font-weight:650}#saveinfo{font-size:12px;color:#606d76} @media print{nav,.bar,button,#entry{display:none!important}.maps{grid-template-columns:1fr 1fr}.maps article{break-inside:avoid}header{color:#183344;background:white;padding:6px 20px}main{margin:0 auto}h1{margin:0}section:nth-of-type(2).on+section{display:block}section:nth-of-type(3) article{break-inside:avoid}article,.box{padding:10px}.scroll{max-height:none;overflow:visible}table{font-size:10px}th,td{padding:2px}body{font-size:12px}#histtable{display:none}h2{break-after:avoid}svg{max-height:194px}*{print-color-adjust:exact}}
+</style>
+<header><b>WAVESEEK　 /　 FIELD TESTS</b><h1>实机寻源测试与评分</h1><nav><button class=on>01　实车记录</button><button>02　场地与坐标</button><button>03　试验规程</button><button>04　登记与评分</button></nav></header>
+<main><section class=on>
+<h2>12 月 23 日　·　实机联调记录</h2>
+<p class=warn>以下数值来自实车历史日志。控制器、时间上限和场地不统一。缺少独立源坐标、停稳真值与碰撞标记，不能据此计算封版 SR、误停率或 SPL。</p>
+<article><h3>有正轮程的记录共 32 份</h3><div class=scroll id=stats></div>
+<p class=note>51 个文件中有 7 个空文件、12 个末帧轮程为零。原纪要列出 34 次运动，按可复核的末帧 wheel_m &gt; 0 重算得到 32 次，含提前中断。2021 年前缀是车载系统时钟回退。部分文件与实测视频无法一一匹配。</p>
+<p class=note>5,584 条有效规划记录中有 996 条耗时超过 450 ms（17.8%）。规划 P50、P95 先在每条日志内取分位数，再跨日志取中位数。计时覆盖后验更新、航点与云台决策、路径计算，未计传感器采集和停机判定。</p></article>
+<article><h3>逐场回看</h3><div class=bar><select id=pick></select></div><div id=detail></div><div id=plots></div><p class=note>左图为车载估计轨迹，绿点起步、橙点末帧，同尺度坐标轴，虚线方格随轨迹范围缩放。右图为记录时刻两路射频对比度，单位 dB。末帧时间不含刹停余程。</p></article>
+<article id=histtable><h3>全部文件</h3><div id=history class=scroll></div></article>
+</section>
+<section><h2>五种场地　·　共用 10 m × 6 m 坐标框</h2>
+<p>这是建议搭建图。左下角为原点，向右为 +x，向上为 +y，每格 1 m。<b class=teal>绿色为起点</b>，<b class=orange>橙色为信号源</b>，相同编号配对。灰色为障碍占地，尺寸从左下角量起。场地已有墙、门和柱时以实测地图为准。</p>
+<div class=maps>@@MAPS@@<article><h3>每个布局 6 组配对</h3><p>每对位置分别沿 +x 朝向出发（F）和反向出发（R）。每组依次跑三种方法，六种方法顺序在每个布局各出现一次。配对顺序按固定种子随机化。</p><p>基准源高建议 0.665 m，全程固定发射设置、天线极化、接收增益及初始云台角。记录立柱材质、隔板厚度与高度、门的开闭状态、家具投影和实际通道宽度。所有实体均需被测绘，几何遮挡不能直接代表射频衰减。</p><p>实际位置或比例变动后，另存场地地图和坐标表，并在试次备注留下地图版本。图中矩形和建议坐标不参与自动评分。</p><p class=note>先验证 A 与 B 的配对差异，再观察 C、D 的隔墙误停和 E 的通行瓶颈。正式试验前锁定配置，测试过程中不挑选成功片段。</p></article></div></section>
+<section><h2>从测量到判分</h2>
+<article><h3>01　记录独立真值</h3>
+<p>布置地面坐标标记，记录机器人初始中心、信号源水平投影与障碍轮廓。俯视相机用地面控制点标定，另留检查点验证坐标误差。若使用车顶标记，按标记高度标定或做相机外参投影，再换算到底盘中心。遮挡处加同步机位。外部轨迹只供离线评分。</p>
+<p>每次试验至少拍下带编号的起点、终点和源投影。若只能量卷尺，记录停稳后的中心到源投影距离及墙体绕行，轨迹长度缺失就不报 SPL。不能用机器人估计的主峰替代真源。阈值附近保留原始精度并独立复测。</p></article>
+<article><h3>02　配对与时间预算</h3><p>先在非测试点试跑。固定代码、模型、配置版本及所有评价规则，不使用前一场地图和历史后验。完成硬件准备后从任务启动计时，含初始扫角。以任务启动到自主停稳的时间判定，65 s 内停稳才记为预算内自主停机，终点按刹停后车体中心测量。超时按到点结束处理，紧急接管记录为失败。碰撞单独记录，保留所有失败。</p>
+<p>记录机器人时钟与视频同步事件。每个配对号使用相同场地和初始条件，填写实际版本和日志、视频及真值文件编号。采集失败单独归档并注明原因，不能通过重跑替换算法失败。</p></article>
+<article><h3>03　指标与分母</h3><p>用实测地图单独计算可通行距离 d，起点最短路 L 和实际外部轨迹长 P。地图按机器人实测外形留净空，在墙角禁止对角穿越。空旷直达时直接量平面距离。源投影应在可达区，固定支架时核实车体能够靠到 0.5 m 内，记录最小物理间距。建议保留 0.05 m 栅格与实测车体半径参数，物理场地与历史仿真栅格不同，分表报告。</p>
+<p>SR@r = 65 s 内自主停稳、无接管、无碰撞且 d ≤ r 的次数 / 全部有效试次。误停率 = 预算内自主停机且 d &gt; 1 m 的次数 / 全部有效试次。碰撞可与其他事件重合。终点到达率按照无碰撞且 d ≤ 1 m 判定，人工接管及系统故障不记到达。</p>
+<p>SPL = 各试次 S × L / max(L, P) 的均值，S 为 1 m 成功指示量。所有失败记零，成功试次缺轨迹时不发布该组 SPL。配对汇总以同一场景、同一起点、同一朝向的完整三方法为单位。试验完成后各场景样本数相同，合并率等于场景等权平均。</p></article>
+<article><h3>04　检查为什么成功或失败</h3><p>保留 A/B 原始功率、天线角、位置后验、主峰、q、规划时间、终止原因和速度指令。另记首次进入 1 m 的时刻、最近距离、停稳距离和是否再驶离。末帧超过 1 m 而最近距离小于 1 m 表示到过又离开，需与从未接近区分。</p></article></section>
+<section><h2>90 次配对试验　·　现场录入</h2>
+<p class=note>独立新测试，历史数据不计入。排程为 5 种场景 × 3 对位置 × 2 个方向 × 3 种方法。输入实际测量值，保存 JSON 备份后可换设备导入。CSV 供统计，不用于恢复。</p>
+<div class=bar><button id=backup class=fill>保存 JSON 备份</button><button id=load>载入备份</button><input type=file id=file accept=".json" hidden><button id=csv>导出 CSV</button><span id=saveinfo></span></div>
+<article id=entry><div class=bar><button id=prev>上条</button><select id=rec></select><button id=next>下条</button><button id=blank>下条待录</button></div>
+<h3 id=task></h3>
+<div class=form id=fields></div><p id=status></p><small>自主停机时刻取车体停稳时。终点距离填写独立实测的可通行距离。非自主停机且缺真值仍保留失败，终点到达率待补。若需要修正条目，直接覆盖该条输入。备份文件含全部手动填写内容。</small></article>
+<article><h3>按方法汇总</h3><div id=summary></div><p id=pairs></p><div id=paired class=scroll></div><p class=note>完整配对汇总只用于同组比较。未完成试次单列，属于中途统计。正式报告需核查全部计划试次，标明场地数及重复结构。</p></article>
+<div class=scroll id=listing></div></section></main>
+<script>
+const hist=@@HIST@@,cols=@@COLS@@,traces=@@TRACES@@,plan=@@PLAN@@,names=@@NAMES@@;
+
+const $=id=>document.getElementById(id), esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{for(let z of ['nav button','section'])document.querySelectorAll(z).forEach((el,j)=>el.classList.toggle('on',j==i))});
+function tab(id,H,R){$(id).innerHTML='<table><thead><tr>'+H.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+R.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+tab('history',cols,hist);
+tab('stats',['环境','有轮程','末帧 STOP','末时刻中位 s','轮程中位 m','P50 ms','P95 ms'],[['走廊及联调',22,7,'62.89','11.15','275.3','578.7'],['密集室内',10,0,'130.83','4.96','249.8','461.5'],['全部',32,7,'63.78','9.05','272.2','558.3']]);
+const H=hist.filter(t=>t[5]>0);
+$('pick').innerHTML=H.map(t=>'<option value="'+t[0]+'">'+t[0]+'　'+t[1]+' · '+t[3]+'</option>').join('');
+function draw(){
+ let k=$('pick').value,d=traces[k],r=H.find(t=>t[0]===k);
+ $('detail').textContent='末时刻 '+r[4]+' s　轮程 '+r[5]+' m　末帧 q = '+r[11]+'　P95 '+r[7]+' ms　'+r[13];
+ let s='<svg viewBox="0 0 390 234"><rect x="28" y="25" width="346" height="180" fill="#f6f9fa"/>',g='';
+ for(let i=0;i<=10;i++)g+='<path stroke="#dbe5e8" stroke-dasharray="3 3" d="M'+(28+34.6*i)+' 25v180 M28 '+(25+i*18)+'h346"/>';
+ function range(j){let l=d.map(x=>x[j]);return [Math.min(...l),Math.max(...l)]}
+ let [x,X]=range(1),[y,Y]=range(2),p=Math.min(320/Math.max(.5,X-x),160/Math.max(.5,Y-y)),a=t=>201+(t[1]-(x+X)/2)*p,b=t=>115-(t[2]-(y+Y)/2)*p;
+ const path=(f,h,c)=>'<polyline fill="none" stroke-width="1.9" stroke="'+c+'" points="'+d.map(t=>f(t).toFixed(1)+','+h(t).toFixed(1)).join(' ')+'"/>';
+ const dot=(t,c)=>'<circle cx="'+a(t)+'" cy="'+b(t)+'" r="4" fill="'+c+'"/>';
+ let z=s+g+'<text x="28" y="17" font-size="12">车载轨迹　横向跨度 '+(X-x).toFixed(2)+' m　纵向 '+(Y-y).toFixed(2)+' m</text>'+path(a,b,'#245886')+dot(d[0],'teal')+dot(d.at(-1),'#d46135')+'</svg>';
+ let lo=Math.floor(Math.min(0,range(3)[0],range(4)[0])/5)*5,hi=Math.max(50,range(3)[1],range(4)[1]);
+ z+=s+g+'<g font-size="12"><text x="28" y="17" fill="#00786c">RF-A</text><text x="80" y="17" fill="#bd561b">RF-B</text><text x="138" y="17">对比度 / dB</text><text x="2" y="34">'+hi+'</text><text x="2" y="205">'+lo+'</text><text x="28" y="222">0</text><text x="315" y="222">'+r[4]+' s</text></g>';
+ [3,4].forEach(j=>z+=path(t=>28+t[0]/r[4]*346,t=>205-(t[j]-lo)/(hi-lo)*180,j===3?'#00786c':'#d46135'));
+ $('plots').innerHTML=z+'</svg>'
+}
+$('pick').onchange=draw;$('pick').value='20261223_165749';draw();
+let fields=['算法版本 / 配置号','结局','末时刻 s','终点可通行距离 m','碰撞','起点最短路 m','实测轨迹长 m','日志 / 视频 / 真值编号与备注'],choices=['','自主停机','超时','碰撞中止','人工接管','系统故障','其他未停'];
+let rows=plan.map(()=>fields.map(()=>'')),idx=0,key='waves-field-v2',numbers=[2,3,5,6];
+function check(o){return Array.isArray(o)&&o.length===90&&o.every(r=>Array.isArray(r)&&r.length===8&&r.every(v=>typeof v==='string')&&choices.includes(r[1])&&['','0','1'].includes(r[4]))}
+try{let tmp=JSON.parse(localStorage.getItem(key));if(check(tmp))rows=tmp}catch{}
+function store(){try{localStorage.setItem(key,JSON.stringify(rows));$('saveinfo').textContent='本机暂存，换设备前请保存备份'}catch{$('saveinfo').textContent='浏览器不支持暂存，请使用 JSON 备份'}}
+function assess(a){
+ let [ver,end,time,dist,hit,L,P,log]=a;
+ if(a.every(v=>v===''))return null;
+ if(!ver.trim()||!end||!log.trim()||time===''||hit===''||(dist===''&&end==='自主停机'))return '待补登记';
+ if(numbers.some(j=>a[j]!==''&&(!Number.isFinite(+a[j])||+a[j]<0))||L!==''&&+L<=0||end==='碰撞中止'&&hit!=='1'||end==='超时'&&+time<65)return '请检查输入';
+ const stop=end==='自主停机'&&+time<=65,ok=stop&&hit==='0',win=+(ok&&+dist<=1),fs=+(stop&&+dist>1),reach=(hit==='1'||['人工接管','系统故障'].includes(end))?0:dist===''?null:+(+dist<=1);
+ return [win,+(ok&&+dist<=.5),fs,+hit,reach,win?(L===''||P===''||+P===0?null:+L/Math.max(+L,+P)):0]
+}
+const result=r=>!r?'待录':typeof r==='string'?r:r[0]?'1 m 成功':r[2]?'1 m 误停':'未成功';
+const opts=a=>a.map((v,i)=>'<option value="'+esc(v)+'">'+(v||'请选择')+'</option>').join('');
+$('fields').innerHTML=fields.map((f,j)=>'<label>'+f+([1,4].includes(j)?'<select id="f'+j+'">'+opts(j===1?choices:['','0','1'])+'</select>':'<input id="f'+j+'" type="'+(numbers.includes(j)?'number" min="0" step="any':'text')+'">')+'</label>').join('');
+$('rec').innerHTML=plan.map((p,j)=>'<option value="'+j+'">'+(j+1)+' / 90　'+p[0]+'　'+p[3]+'</option>').join('');
+function change(i){idx=(i+90)%90;$('rec').value=idx;let [key,p,scene,m,x,y,u,v,deg]=plan[idx];$('task').textContent=scene+'　'+m+'　起点 ('+x+', '+y+') → 源 ('+u+', '+v+')　车头 '+deg+'°';fields.forEach((f,j)=>$('f'+j).value=rows[idx][j]);render()}
+function render(){
+ let R=rows.map(assess),r=R[idx];
+ $('status').textContent=result(r)+(Array.isArray(r)?'　半米成功 '+r[1]+'　SPL '+(r[5]==null?'待补':r[5].toFixed(3)):'');
+ let valid=plan.map((p,i)=>i).filter(i=>Array.isArray(R[i])),complete=valid.filter(i=>[0,1,2].every(j=>Array.isArray(R[3*Math.floor(i/3)+j])));
+ function report(name,ids){
+ let data=names.map(n=>{let u=ids.filter(i=>plan[i][3]===n).map(i=>R[i]);return [n,u.length,...[0,1,2,3,4,5].map(j=>{if(!u.length||u.some(o=>o[j]===null))return '—';let s=u.reduce((a,o)=>a+o[j],0);return j===5?(s/u.length).toFixed(3):s+' ('+(100*s/u.length).toFixed(1)+'%)'})]});
+ tab(name,['方法','已录','SR@1 m','SR@0.5 m','误停','碰撞','终点到达','SPL'],data)}
+ report('summary',valid);report('paired',complete);$('pairs').textContent='仅完整配对　'+complete.length/3+' / 30 组　　总待补 '+(90-valid.length)+' 条';
+ tab('listing',['序号','试次','布局','方法','结局','距离 m','判分'],plan.map((p,i)=>[i+1,p[0],p[2],p[3],rows[i][1],rows[i][3],result(R[i])]));$('listing').querySelectorAll('tbody tr').forEach((t,i)=>{t.style.cursor='pointer';t.onclick=()=>{change(i);$('entry').scrollIntoView()}})
+}
+fields.forEach((f,j)=>$('f'+j).oninput=e=>{rows[idx][j]=e.target.value;store();render()});
+$('prev').onclick=()=>change(idx-1);$('next').onclick=()=>change(idx+1);$('rec').onchange=e=>change(+e.target.value);$('blank').onclick=()=>{for(let j=1;j<=90;j++)if(!Array.isArray(assess(rows[(idx+j)%90])))return change(idx+j)};
+function download(s,n){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/octet-stream'}));a.download='WaveSeek_'+n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+$('backup').onclick=()=>download(JSON.stringify({plan,rows}),'现场备份.json');
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let o=JSON.parse(await f.text());if(!check(o.rows)||JSON.stringify(o.plan)!==JSON.stringify(plan))throw Error();if(confirm('将替换当前录入数据。确认已备份？')){rows=o.rows;store();change(0)}}catch{alert('排程不一致或备份文件损坏')}e.target.value=''};
+$('csv').onclick=()=>{let arr=[['编号','配对','场景','算法','起x','起y','源x','源y','方向',...fields,'判定','成功1m','成功0.5m','误停','碰撞标志','终点到达','SPL'],...plan.map((p,i)=>{let r=assess(rows[i]);return [...p,...rows[i],result(r),...(Array.isArray(r)?r:Array(6).fill(''))]})];download('\ufeff'+arr.map(r=>r.map(x=>'"'+String(x??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'),'试验结果.csv')};
+change(0);
+</script></html>

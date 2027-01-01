@@ -1,0 +1,60 @@
+{
+  "font": {
+    "file": "fonts/Avenir Regular.ttf",
+    "expected_family": "Avenir",
+    "size": 12,
+    "axes_label_size": 12,
+    "tick_size": 12,
+    "legend_size": 12,
+    "caption_size": 12
+  },
+  "figure": {
+    "dpi": 220,
+    "panel_width": 4.5,
+    "panel_height": 3.9,
+    "line_width": 2.1,
+    "marker_size": 6.0,
+    "major_grid_linewidth": 0.55,
+    "major_grid_alpha": 0.25,
+    "minor_grid_linewidth": 0.35,
+    "minor_grid_alpha": 0.12,
+    "minor_intervals": 10,
+    "caption_y_with_xlabel": -0.30,
+    "caption_y_without_xlabel": -0.20
+  },
+  "style_slots": [
+    {"color": "#3F444A", "marker": "X", "linestyle": "-", "zorder": 3.0, "markeredgecolor": "white", "markeredgewidth": 0.5},
+    {"color": "#3E73A8", "marker": "o", "linestyle": "--", "zorder": 3.1, "markeredgecolor": "white", "markeredgewidth": 0.5},
+    {"color": "#C07832", "marker": "s", "linestyle": "-.", "zorder": 3.2, "markeredgecolor": "white", "markeredgewidth": 0.5},
+    {"color": "#4E8B57", "marker": "^", "linestyle": ":", "zorder": 3.3, "markeredgecolor": "white", "markeredgewidth": 0.5},
+    {"color": "#C7493A", "marker": "D", "linestyle": [0, [5, 2]], "zorder": 3.4, "markeredgecolor": "white", "markeredgewidth": 0.5},
+    {"color": "#343A40", "marker": "o", "linestyle": "-", "zorder": 3.0, "markeredgecolor": "white", "markeredgewidth": 0.6},
+    {"color": "#237F78", "marker": "s", "linestyle": "--", "zorder": 3.3, "markeredgecolor": "white", "markeredgewidth": 0.6},
+    {"color": "#B28A2E", "marker": "D", "linestyle": "-.", "zorder": 3.2, "markeredgecolor": "white", "markeredgewidth": 0.6},
+    {"color": "#3F6FA8", "marker": "d", "linestyle": "-", "zorder": 4.0, "markeredgecolor": "white", "markeredgewidth": 0.6},
+    {"color": "#C26834", "marker": "^", "linestyle": [0, [3, 1]], "zorder": 4.1, "markeredgecolor": "white", "markeredgewidth": 0.6},
+    {"color": "#5A884D", "marker": "v", "linestyle": "-.", "zorder": 4.2, "markeredgecolor": "white", "markeredgewidth": 0.6},
+    {"color": "#A64F76", "marker": "P", "linestyle": ":", "zorder": 4.3, "markeredgecolor": "white", "markeredgewidth": 0.6},
+    {"color": "#2F8799", "marker": "X", "linestyle": "--", "zorder": 4.4, "markeredgecolor": "white", "markeredgewidth": 0.6},
+    {"color": "#C43D3D", "marker": "*", "linestyle": [0, [6, 2]], "zorder": 1.5, "markeredgecolor": "white", "markeredgewidth": 0.5},
+    {"color": "#788794", "marker": "x", "linestyle": ":", "zorder": 1.0, "markeredgecolor": "#788794", "markeredgewidth": 1.0},
+    {"color": "#765A9A", "marker": "H", "linestyle": [0, [3, 1, 1, 1]], "zorder": 3.5, "markeredgecolor": "white", "markeredgewidth": 0.6}
+  ],
+  "method_styles": {
+    "Original": {"slot": 0, "label": "Original"},
+    "DynaBERT": {"slot": 1, "label": "DynaBERT"},
+    "MatFormer": {"slot": 2, "label": "MatFormer"},
+    "OFA": {"slot": 3, "label": "OFA"},
+    "StruJEPA": {"slot": 4, "label": "StruJEPA"},
+    "largest_feasible": {"slot": 5, "label": "Largest feasible"},
+    "train_best_fixed": {"slot": 6, "label": "Train-best fixed"},
+    "test_best_fixed": {"slot": 7, "label": "Test-best fixed (leaked static ceiling)"},
+    "unified_good_set": {"slot": 8, "label": "Unified good-set (dev, 1 seed)"},
+    "pure_classifier": {"slot": 9, "label": "Pure hard classifier (1 seed)"},
+    "manifold_coordinate": {"slot": 10, "label": "Validated manifold coordinate"},
+    "validation_sweep_winner": {"slot": 11, "label": "Best validation-selected sweep winner"},
+    "confidence_gated": {"slot": 12, "label": "Confidence-gated rescue (1 seed)"},
+    "sample_oracle": {"slot": 13, "label": "Per-sample Oracle (test-label upper bound)"},
+    "uniform_random": {"slot": 14, "label": "Uniform-random feasible"}
+  }
+}

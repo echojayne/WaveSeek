@@ -1,0 +1,33 @@
+{
+  "layout": "1x4",
+  "kind": "closed loop",
+  "panels": [
+    {
+      "id": "a",
+      "description": "Directional antenna pair"
+    },
+    {
+      "id": "b",
+      "description": "Keyframe at 19.35 s"
+    },
+    {
+      "id": "c",
+      "description": "Source posterior at 31.97 s"
+    },
+    {
+      "id": "d",
+      "description": "Four consecutive checks"
+    }
+  ],
+  "methods": [],
+  "method_style_slots": {
+    "TrackerBots": 0,
+    "Ly-RSS": 2,
+    "PIRL-WIN": 1,
+    "RadioUNet-C": 3,
+    "IPP-Net": 11,
+    "TransPathNet": 15,
+    "WaveSeek": 6
+  },
+  "dpi": 270
+}
